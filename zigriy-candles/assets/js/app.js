@@ -716,7 +716,7 @@ function renderBundle() {
             <h3><a href="/aromat/${s.id}" data-pv="${s.id}">${s.n}</a></h3>
             <p>${s.d}</p>
             ${s.notes ? `<p class="bx-notes"><b>Ноти:</b> ${esc([...(s.notes.top || []), ...(s.notes.mid || [])].slice(0, 4).join(', '))}</p>` : ''}
-            <a class="bx-more" href="/aromat/${s.id}" data-pv="${s.id}">Ноти й відгуки ›</a>
+            <a class="bx-more" href="/aromat/${s.id}" data-pv="${s.id}">${s.notes ? 'Ноти й відгуки' : 'Детальніше'} ›</a>
           </div>
         </article>`).join('')}</div></section>
     <section class="pv-sec"><h2>Про свічки</h2><dl class="pv-about">${PV_ABOUT.map(([i, kk, v]) => `<div>${ico(i)}<dt>${kk}</dt><dd>${typeof v === 'function' ? v() : v}</dd></div>`).join('')}</dl></section>
