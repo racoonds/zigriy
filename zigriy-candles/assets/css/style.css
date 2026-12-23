@@ -509,9 +509,10 @@ body.pv-open .cartbar{display:none}
 /* популярні набори */
 .bundles{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:14px 16px 10px;scrollbar-width:none}
 .bundles::-webkit-scrollbar{display:none}
-@media(min-width:760px){.bundles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;margin:0;padding:14px 0 0}}
+@media(min-width:760px){.bundles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;margin:0;padding:14px 0 0}}
+@media(min-width:1020px){.bundles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .pv-sec .bundles{padding-top:0}
-@media(min-width:760px){.pv-sec .bundles{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px}}
+@media(min-width:760px){.pv-sec .bundles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .bundle{flex:0 0 min(84%,320px);scroll-snap-align:center;display:flex;flex-direction:column;background:var(--card);border:2px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .15s,border-color .15s}
 .bundle.deal{border-color:var(--gold2)}
 @media(hover:hover){.bundle:hover{transform:translateY(-2px)}}
@@ -535,3 +536,5 @@ body.pv-open .cartbar{display:none}
 .bd-act .btn{flex:1;padding:13px 14px;font-size:15px}
 .bd-more{flex:none;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);font-weight:800;font-size:15px;color:var(--brown-d);text-decoration:none}
 .bd-more:hover{border-color:var(--gold2)}
+/* чотири набори в ряд: вужчі кнопки, щоб «Додати набір» був в один рядок */
+@media(min-width:1020px){#bundlesGrid .bd-act .btn{padding:13px 8px;font-size:14px;white-space:nowrap}#bundlesGrid .bd-more{padding:13px 11px;font-size:14px}}

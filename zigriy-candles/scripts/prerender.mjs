@@ -21,6 +21,13 @@ swap(/(id="heroOld">)[^<]*/, `$1${fmt(C.SINGLE_PRICE)}`, 'heroOld');
 swap(/(id="heroBadge">)[^<]*/, `$1${d.badge}`, 'heroBadge');
 swap(/(id="shipSub">)[^<]*/, `$1${d.shipSub}`, 'shipSub');
 swap(/(id="yr">)[^<]*/, `$1${new Date().getFullYear()}`, 'yr');
+// таймер у шапці веде на набір DEAL
+const deal = (C.BUNDLES || []).find(b => b.id === C.DEAL);
+if (deal) {
+  swap(/(class="tb-deal" href="\/nabir\/)[^"]*(" data-bundle=")[^"]*(" data-countdown aria-label=")[^:"]*/, `$1${deal.id}$2${deal.id}$3${deal.n}`, 'tb-deal');
+  swap(/(class="tb-set"[^>]*><span class="ic">)[^<]*/, `$1${deal.e || '🕯️'}`, 'tb-set .ic');
+  swap(/(id="tbSetName">)[^<]*/, `$1${deal.n.split(' ')[0]} ›`, 'tbSetName');
+}
 for (const [id, make] of [['setsGrid', setsHTML], ['bundlesGrid', bundlesHTML], ['groups', groupsHTML]]) {
   const body = make();
   swap(new RegExp(`(id="${id}" data-h=")[^"]*(">)[\\s\\S]*?(<!--/${id}-->)`), `$1${hash(body)}$2${body}$3`, id);

@@ -131,7 +131,7 @@ document.addEventListener('focusin', e => { if (e.target.matches('[data-qty]')) 
 const setVal = (el, q) => { if (el && document.activeElement !== el) el.value = q; };
 
 // «Осінній набір: 1 200 грн» / «Осінній набір × 2: 2 400 грн» — набори зі своєю ціною, що застосувались у кошику
-const dealsText = p => (p.deals || []).map(d => `${d.n}${d.k > 1 ? ` × ${d.k}` : ''}: ${fmt(d.k * d.price)}`);
+const dealsText = p => (p.deals || []).map(d => `${d.e || '🕯️'} ${d.n}${d.k > 1 ? ` × ${d.k}` : ''}: ${fmt(d.k * d.price)}`);
 
 function hintText(n) {
   const u = upsell(n), p = calcCart(cart);
@@ -183,7 +183,7 @@ function renderTotals() {
   $('#mTotals').innerHTML = `
     <div class="r"><span>${n} шт × ${C.SINGLE_PRICE} грн</span><span>${fmt(p.full)}</span></div>
     ${p.save ? `<div class="r g"><span>Знижка набору</span><span>−${fmt(p.save)}</span></div>` : ''}
-    ${dealsText(p).map(t => `<div class="r muted"><span>🍂 ${t}</span></div>`).join('')}
+    ${dealsText(p).map(t => `<div class="r muted"><span>${t}</span></div>`).join('')}
     <div class="r"><span>Доставка${NP.cityRef ? ` (${NP.type === 'P' ? 'поштомат' : 'відділення'})` : ''}</span>${ship}</div>
     ${!free && NP.price ? `<div class="r muted"><span>Орієнтовно, за тарифами Нової Пошти</span></div>` : ''}
     ${!free ? `<div class="r muted"><span>До безкоштовної доставки ще ${fmt(C.FREE_SHIPPING_FROM - p.total)}</span></div>` : ''}
@@ -828,7 +828,7 @@ document.addEventListener('click', e => {
 if (C.COUNTDOWN) {
   const deal = $('.tb-deal'); // таймер веде на набір DEAL; немає такого набору — просто таймер
   const db = bundleOf(C.DEAL);
-  if (db) { deal.dataset.bundle = C.DEAL; deal.href = '/nabir/' + C.DEAL; $('#tbSetName').textContent = db.n.split(' ')[0] + ' ›'; }
+  if (db) { deal.dataset.bundle = C.DEAL; deal.href = '/nabir/' + C.DEAL; deal.setAttribute('aria-label', `${db.n}: ціни на набори діють до кінця тижня`); $('.tb-set .ic').textContent = db.e || '🕯️'; $('#tbSetName').textContent = db.n.split(' ')[0] + ' ›'; }
   else { deal.removeAttribute('href'); delete deal.dataset.bundle; $$('.tb-set, .tb-sep').forEach(el => el.remove()); }
   const tick = () => {
     const [d, h, m, s] = cdParts();

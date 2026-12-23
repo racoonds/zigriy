@@ -64,7 +64,7 @@ export default async function handler(req, res) {
     `🕯 <b>Нове замовлення ${esc(orderId)}</b>`,
     '',
     ...items.map(i => `• ${esc(i.name)} × ${i.qty}`),
-    ...p.deals.map(d => `🍂 ${esc(d.n)}${d.k > 1 ? ` × ${d.k}` : ''}: ${fmt(d.k * d.price)}`),
+    ...p.deals.map(d => `${d.e || '🕯'} ${esc(d.n)}${d.k > 1 ? ` × ${d.k}` : ''}: ${fmt(d.k * d.price)}`),
     `Разом: ${n} шт — <b>${fmt(p.total)}</b>${p.save ? ` (знижка ${fmt(p.save)})` : ''}`,
     `Доставка: ${free ? 'безкоштовно' : `за тарифами НП${order.delivery ? ` (${esc(order.delivery)}, орієнтовно)` : ''}`}`,
     '',
